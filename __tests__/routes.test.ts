@@ -64,3 +64,30 @@ describe("DELETE /todo/:id", () => {
     ]);
   });
 });
+
+describe("POST /todo (erros)", () => {
+  it("deve retornar 400 quando a tarefa não for fornecida", async () => {
+    const response = await request
+      .post("/todo")
+      .send({});
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({
+      erro: "formato de requisição incorreto :("
+    });
+  });
+});
+
+describe("DELETE /todo/:id (erros)", () => {
+  it("deve retornar 404 quando a tarefa com o ID fornecido não existir", async () => {
+    const response = await request.delete("/todo/9999");
+
+    expect(response.status).toBe(404);
+    expect(response.body).toEqual({
+      mensagem: "ID não encontrado!"
+    });
+
+    // Banco deve continuar vazio
+    expect(tarefas).toEqual([]);
+  });
+});
